@@ -1,0 +1,7 @@
+# Uploaded citizen documents are private data - never commit them
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+.DS_Store
+Thumbs.db

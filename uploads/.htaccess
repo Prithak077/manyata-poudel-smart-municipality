@@ -1,0 +1,10 @@
+# Uploaded documents are never served directly.
+# They are only available through download.php, which checks who is asking.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+php_flag engine off

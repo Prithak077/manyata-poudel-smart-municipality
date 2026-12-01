@@ -1,0 +1,25 @@
+# Smart Municipality - Apache settings (XAMPP)
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Upload limits (2 MB per file, a few files per form)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 4M
+    php_value post_max_size 20M
+    php_flag display_startup_errors off
+</IfModule>
+
+# Hide the SQL dump, docs sources and dot-files
+<FilesMatch "\.(sql|md|log|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+ErrorDocument 404 /smart_municipality/404.php
